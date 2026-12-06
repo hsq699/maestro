@@ -42,3 +42,7 @@ understant_sse/
 a.py
 demo9_*.py
 progress.txt
+
+# ---- IDE ----
+.idea/
+.vscode/
