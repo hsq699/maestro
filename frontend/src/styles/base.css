@@ -1,0 +1,312 @@
+/* ============================================================
+   EduAgent · Base
+   重置、排版基线、全局工具类、动效关键帧
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern" 1, "liga" 1, "tnum" 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--ink-1);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.28;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: .92em;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* ── 滚动条 ── */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-hard) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line-hard);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: var(--r-full);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-4);
+  background-clip: content-box;
+}
+
+/* ============================================================
+   版式工具
+   ============================================================ */
+
+.u-serif { font-family: var(--font-serif); }
+.u-mono  { font-family: var(--font-mono); }
+
+.u-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-4);
+}
+.u-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--ink-4);
+}
+
+.u-display {
+  font-family: var(--font-serif);
+  font-size: var(--fs-display);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.06;
+  color: var(--ink-1);
+}
+
+.u-muted { color: var(--ink-3); }
+.u-faint { color: var(--ink-4); }
+
+.u-hairline {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}
+
+/* ============================================================
+   页面骨架（所有业务页共用）
+   ============================================================ */
+
+.page-shell {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--sp-6) var(--sp-6) var(--sp-8);
+  box-sizing: border-box;
+}
+
+/* 业务页壳：各页面 scoped 只声明了 max-width，这里补齐留白与居中 */
+.exam-submit,
+.exam-result,
+.resume-upload,
+.resume-report,
+.interview-setup,
+.exam-review,
+.knowledge-pending {
+  width: 100%;
+  margin-inline: auto;
+  padding: 26px 20px 60px;
+  box-sizing: border-box;
+}
+
+/* 业务页页头 */
+.biz-head {
+  margin-bottom: 26px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+.biz-title {
+  margin: 8px 0 6px;
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -.012em;
+  color: var(--ink-1);
+}
+.biz-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+.empty-line {
+  margin: 18px 0;
+  font-size: 12.5px;
+  color: var(--ink-4);
+  letter-spacing: .02em;
+}
+
+/* 页头 + 右侧操作 */
+.biz-head--row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.biz-head--row .el-button {
+  margin-bottom: 2px;
+  flex-shrink: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-5);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head__main { min-width: 0; }
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.18;
+  color: var(--ink-1);
+}
+
+.page-sub {
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  color: var(--ink-3);
+  max-width: 62ch;
+}
+
+.page-head__aside {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   动效关键帧
+   ============================================================ */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes draw-line {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes blink-caret {
+  0%, 45%  { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100%     { opacity: 1; }
+}
+
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(.9); opacity: .6; }
+  70%  { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* 入场：按 --i 依次延迟 */
+.anim-up {
+  animation: fade-up var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+.anim-in {
+  animation: fade-in var(--dur-3) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+
+@media (max-width: 900px) {
+  .page-shell { padding: var(--sp-5) var(--sp-4) var(--sp-7); }
+  .page-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+}

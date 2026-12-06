@@ -1,0 +1,44 @@
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# ---- 模型权重（体积大，按 README 说明自行下载）----
+backend/models/
+*.safetensors
+*.onnx
+
+# ---- 环境变量与密钥 ----
+.env
+.env.local
+.env.*.local
+!.env.example
+frontend/.env.local
+frontend/.env.local
+
+# ---- 前端 ----
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# ---- LangGraph 运行时 ----
+.langgraph_api/
+.langgraph/
+
+# ---- 运行产物 ----
+*.log
+logs/
+tmp/
+.DS_Store
+Thumbs.db
+
+# ---- 本地学习笔记与临时脚本（不随仓库发布）----
+review/
+understant_sse/
+a.py
+demo9_*.py
+progress.txt

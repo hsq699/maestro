@@ -1,0 +1,309 @@
+/* ============================================================
+   EduAgent · Element Plus 覆写
+   目标：去掉默认的「组件库感」，让控件融进纸墨体系
+   ============================================================ */
+
+/* ── 按钮 ── */
+.el-button {
+  --el-button-font-weight: 550;
+  border-radius: var(--r-sm);
+  letter-spacing: .01em;
+  transition: background-color var(--dur-1) var(--ease-out),
+              border-color var(--dur-1) var(--ease-out),
+              color var(--dur-1) var(--ease-out),
+              transform var(--dur-1) var(--ease-out),
+              box-shadow var(--dur-2) var(--ease-out);
+}
+.el-button:active {
+  transform: translateY(1px);
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--ink-1);
+  --el-button-border-color: var(--ink-1);
+  --el-button-hover-bg-color: var(--accent);
+  --el-button-hover-border-color: var(--accent);
+  --el-button-active-bg-color: var(--accent-deep);
+  --el-button-active-border-color: var(--accent-deep);
+  box-shadow: 0 1px 2px rgba(20, 19, 15, .14);
+}
+.el-button--primary:hover {
+  box-shadow: 0 4px 14px rgba(217, 80, 43, .26);
+}
+
+.el-button--default {
+  --el-button-bg-color: var(--paper-raised);
+  --el-button-border-color: var(--line-hard);
+  --el-button-hover-bg-color: var(--paper);
+  --el-button-hover-border-color: var(--ink-1);
+  --el-button-hover-text-color: var(--ink-1);
+}
+
+.el-button.is-text {
+  --el-button-hover-bg-color: var(--paper-sunk);
+}
+
+.el-button--large {
+  height: 46px;
+  padding: 0 22px;
+  font-size: 15px;
+  border-radius: var(--r-sm);
+}
+
+/* ── 输入框 ── */
+.el-input__wrapper,
+.el-textarea__inner {
+  background: var(--paper-raised);
+  border-radius: var(--r-sm);
+  box-shadow: 0 0 0 1px var(--line) inset;
+  transition: box-shadow var(--dur-2) var(--ease-out),
+              background-color var(--dur-2) var(--ease-out);
+}
+.el-input__wrapper:hover,
+.el-textarea__inner:hover {
+  box-shadow: 0 0 0 1px var(--line-hard) inset;
+}
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus {
+  box-shadow: 0 0 0 1px var(--ink-1) inset, 0 0 0 4px rgba(20, 19, 15, .06);
+  background: var(--paper-raised);
+}
+.el-input__inner::placeholder,
+.el-textarea__inner::placeholder {
+  color: var(--ink-4);
+}
+.el-input--large .el-input__wrapper {
+  padding: 2px 14px;
+}
+
+/* ── 表单 ── */
+.el-form-item__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding-bottom: 6px !important;
+}
+.el-form-item__error {
+  font-size: var(--fs-xs);
+  padding-top: 4px;
+}
+
+/* ── 卡片 ── */
+.el-card {
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  background: var(--paper-raised);
+  transition: border-color var(--dur-2) var(--ease-out),
+              box-shadow var(--dur-2) var(--ease-out),
+              transform var(--dur-2) var(--ease-out);
+  overflow: hidden;
+}
+.el-card.is-hover-shadow:hover,
+.el-card.is-always-shadow {
+  box-shadow: var(--sh-1);
+}
+.el-card__header {
+  border-bottom: 1px solid var(--line-soft);
+  padding: var(--sp-4) var(--sp-5);
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 15px;
+}
+.el-card__body {
+  padding: var(--sp-5);
+}
+
+/* ── 表格 ── */
+.el-table {
+  --el-table-border-color: var(--line-soft);
+  --el-table-header-bg-color: var(--paper-sunk);
+  --el-table-header-text-color: var(--ink-3);
+  --el-table-row-hover-bg-color: var(--paper);
+  font-size: var(--fs-sm);
+}
+.el-table th.el-table__cell {
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  padding: 10px 0;
+}
+.el-table td.el-table__cell {
+  padding: 12px 0;
+}
+.el-table::before { display: none; }
+
+/* ── 标签 ── */
+.el-tag {
+  border-radius: var(--r-xs);
+  font-weight: 550;
+  letter-spacing: .02em;
+}
+.el-tag--info {
+  background: var(--paper-sunk);
+  color: var(--ink-3);
+}
+
+/* ── 下拉 / 弹层 ── */
+.el-dropdown-menu,
+.el-select-dropdown {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-2);
+  padding: 6px;
+}
+.el-dropdown-menu__item {
+  border-radius: var(--r-xs);
+  font-size: var(--fs-sm);
+  padding: 8px 12px;
+}
+.el-dropdown-menu__item:hover {
+  background: var(--paper-sunk);
+  color: var(--ink-1);
+}
+
+/* ── 对话框 / 抽屉 ── */
+.el-dialog {
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-3);
+  padding: 0;
+  overflow: hidden;
+}
+.el-dialog__header {
+  padding: var(--sp-5) var(--sp-5) var(--sp-3);
+  margin: 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.el-dialog__title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-1);
+}
+.el-dialog__body { padding: var(--sp-5); }
+.el-dialog__footer {
+  padding: var(--sp-3) var(--sp-5) var(--sp-5);
+}
+.el-overlay {
+  background: rgba(20, 19, 15, .38);
+  backdrop-filter: blur(3px);
+}
+
+/* ── 消息 ── */
+.el-message {
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-2);
+  background: var(--paper-raised);
+  padding: 12px 16px;
+}
+.el-message__content {
+  font-size: var(--fs-sm);
+  color: var(--ink-1);
+}
+
+/* ── 进度 ── */
+.el-progress-bar__outer {
+  background: var(--paper-sunk);
+}
+.el-progress-bar__inner {
+  background: var(--ink-1);
+  transition: width var(--dur-3) var(--ease-out);
+}
+
+/* ── 标签页 ── */
+.el-tabs__item {
+  font-size: var(--fs-sm);
+  font-weight: 550;
+  color: var(--ink-3);
+}
+.el-tabs__item.is-active { color: var(--ink-1); }
+.el-tabs__active-bar { background: var(--accent); height: 2px; }
+.el-tabs__nav-wrap::after { height: 1px; background: var(--line); }
+
+/* ── 空状态 ── */
+.el-empty__description p {
+  font-size: var(--fs-sm);
+  color: var(--ink-4);
+}
+
+/* ── 加载遮罩 ── */
+.el-loading-mask {
+  background: rgba(250, 249, 246, .82);
+  backdrop-filter: blur(2px);
+}
+
+/* ── 上传 ── */
+.el-upload-dragger {
+  border: 1px dashed var(--line-hard);
+  border-radius: var(--r-lg);
+  background: var(--paper-raised);
+  transition: border-color var(--dur-2) var(--ease-out),
+              background-color var(--dur-2) var(--ease-out);
+}
+.el-upload-dragger:hover {
+  border-color: var(--ink-1);
+  background: var(--paper);
+}
+
+/* ── 分页 ── */
+.el-pagination {
+  --el-pagination-button-bg-color: transparent;
+  font-size: var(--fs-sm);
+}
+.el-pagination button,
+.el-pager li {
+  border-radius: var(--r-xs);
+}
+.el-pager li.is-active {
+  background: var(--ink-1);
+  color: var(--ink-inv);
+}
+
+/* ── 单选 / 复选 ── */
+.el-radio-button__inner {
+  border-color: var(--line-hard);
+  font-size: var(--fs-sm);
+}
+.el-radio-button__original-radio:checked + .el-radio-button__inner {
+  background: var(--ink-1);
+  border-color: var(--ink-1);
+  box-shadow: -1px 0 0 0 var(--ink-1);
+}
+
+/* ── 开关 ── */
+.el-switch {
+  --el-switch-on-color: var(--ink-1);
+  --el-switch-off-color: var(--line-hard);
+}
+.el-switch__core {
+  border-radius: 100px;
+}
+.el-switch.is-checked .el-switch__core .el-switch__action {
+  background: var(--paper-raised);
+}
+
+/* ── 滚动条容器修正 ── */
+.el-scrollbar__bar.is-vertical { width: 6px; }
+.el-scrollbar__thumb {
+  background: var(--line-hard);
+  opacity: .9;
+}
+
+/* 浏览器自动填充：去掉蓝底与内阴影，回到纸面色 */
+.el-input__inner:-webkit-autofill,
+.el-input__inner:-webkit-autofill:hover,
+.el-input__inner:-webkit-autofill:focus,
+.el-textarea__inner:-webkit-autofill,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--ink-1);
+  -webkit-box-shadow: 0 0 0 1000px var(--paper-raised) inset;
+  box-shadow: 0 0 0 1000px var(--paper-raised) inset;
+  transition: background-color 100000s ease-in-out 0s;
+  caret-color: var(--ink-1);
+}
